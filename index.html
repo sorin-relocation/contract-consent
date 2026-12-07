@@ -78,7 +78,7 @@ function rows(c){
     }
     arr.push(valueRow('搬入先',c.to||'未入力','address'));
   }
-  const itemText=typeof c.items==='string'?c.items.trim().replace(/\s*\/\s*/g,'\n'):
+  const itemText=typeof c.items==='string'?c.items.trim().split(/\r?\n|[、,，]|\s*\/\s*/).map(v=>v.trim()).filter(Boolean).join('\n'):
     Array.isArray(c.items)?c.items.map(v=>typeof v==='string'?v:[v.name||v.item,v.quantity?`×${v.quantity}`:''].filter(Boolean).join(' ')).filter(Boolean).join('\n'):'';
   const taskList=Array.isArray(c.tasks)?c.tasks.map(v=>String(v??'').trim()).filter(Boolean):[];
   const rawDetails=String(c.details??'').trim();
